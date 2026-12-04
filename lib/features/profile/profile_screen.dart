@@ -4,6 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/helpers/cache_helper.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_palette.dart';
+import '../../core/theme/theme_cubit.dart';
 import '../auth/data/repo/auth_repo.dart';
 import '../cart/cubit/cart_cubit.dart';
 import '../wishlist/cubit/wishlist_cubit.dart';
@@ -67,20 +69,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
           Row(
             children: [
               const SizedBox(width: 48),
-              const Expanded(
+              Expanded(
                 child: Text(
                   'Profile',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 24,
                     height: 1.3,
-                    color: AppColors.darkColor,
+                    color: context.palette.text,
                   ),
                 ),
               ),
               IconButton(
                 onPressed: _logout,
-                icon: const Icon(Icons.logout, color: AppColors.darkColor),
+                icon: Icon(Icons.logout, color: context.palette.text),
               ),
             ],
           ),
@@ -89,12 +91,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
             children: [
               CircleAvatar(
                 radius: 40,
-                backgroundColor: const Color(0xFFD9D9D9),
+                backgroundColor: context.palette.avatar,
                 child: Text(
                   name.isEmpty ? '?' : name[0].toUpperCase(),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 32,
-                    color: AppColors.darkColor,
+                    color: context.palette.text,
                   ),
                 ),
               ),
@@ -107,9 +109,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 20,
-                        color: AppColors.darkColor,
+                        color: context.palette.text,
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -117,9 +119,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       email,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 14,
-                        color: AppColors.darkGray,
+                        color: context.palette.subText,
                       ),
                     ),
                   ],
@@ -128,6 +130,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ],
           ),
           const SizedBox(height: 32),
+          Container(
+            decoration: BoxDecoration(
+              color: context.palette.surface,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: context.palette.border),
+            ),
+            child: SwitchListTile(
+              title: Text(
+                'Dark Mode',
+                style: TextStyle(fontSize: 18, color: context.palette.text),
+              ),
+              secondary: Icon(
+                context.isDark ? Icons.dark_mode : Icons.light_mode,
+                color: AppColors.primaryColor,
+              ),
+              value: context.watch<ThemeCubit>().isDark,
+              activeThumbColor: AppColors.primaryColor,
+              onChanged: (_) => context.read<ThemeCubit>().toggle(),
+            ),
+          ),
+          const SizedBox(height: 12),
           ProfileMenuItem(
             title: 'My Orders',
             onTap: () => _open(AppRoutes.ordersScreen),

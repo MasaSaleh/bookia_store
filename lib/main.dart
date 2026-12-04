@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'core/api/dio_factory.dart';
 import 'core/helpers/bloc_observer.dart';
 import 'core/helpers/cache_helper.dart';
 import 'core/routing/app_router.dart';
 import 'core/routing/app_routes.dart';
-import 'core/theme/app_colors.dart';
+import 'core/theme/app_theme.dart';
+import 'core/theme/theme_cubit.dart';
 import 'features/cart/cubit/cart_cubit.dart';
 import 'features/cart/data/repo/cart_repo.dart';
 import 'features/wishlist/cubit/wishlist_cubit.dart';
@@ -31,19 +32,31 @@ class BookiaApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
+        BlocProvider(create: (_) => ThemeCubit()),
         BlocProvider(create: (_) => CartCubit(CartRepo())),
         BlocProvider(create: (_) => WishlistCubit(WishlistRepo())),
       ],
-      child: MaterialApp(
-        title: 'Bookia',
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primaryColor),
-          scaffoldBackgroundColor: AppColors.background,
-          textTheme: GoogleFonts.dmSerifDisplayTextTheme(),
-        ),
-        initialRoute: AppRoutes.splashScreen,
-        onGenerateRoute: AppRouter.generateRoute,
+      child: BlocBuilder<ThemeCubit, ThemeMode>(
+        builder: (context, themeMode) {
+          return MaterialApp(
+            title: 'Bookia',
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.light,
+            darkTheme: AppTheme.dark,
+            themeMode: themeMode,
+            initialRoute: AppRoutes.splashScreen,
+            onGenerateRoute: AppRouter.generateRoute,
+            builder: (context, child) {
+              final isDark = Theme.of(context).brightness == Brightness.dark;
+              return AnnotatedRegion<SystemUiOverlayStyle>(
+                value: isDark
+                    ? SystemUiOverlayStyle.light
+                    : SystemUiOverlayStyle.dark,
+                child: child!,
+              );
+            },
+          );
+        },
       ),
     );
   }

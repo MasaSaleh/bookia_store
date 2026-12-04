@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 
 class AppTextButton extends StatelessWidget {
   const AppTextButton({
@@ -8,7 +9,7 @@ class AppTextButton extends StatelessWidget {
     required this.text,
     required this.onPressed,
     this.backgroundColor = AppColors.primaryColor,
-    this.textColor = AppColors.white,
+    this.textColor,
     this.borderColor,
     this.isLoading = false,
     this.fontSize = 15,
@@ -17,13 +18,14 @@ class AppTextButton extends StatelessWidget {
   final String text;
   final VoidCallback? onPressed;
   final Color backgroundColor;
-  final Color textColor;
+  final Color? textColor;
   final Color? borderColor;
   final bool isLoading;
   final double fontSize;
 
   @override
   Widget build(BuildContext context) {
+    final foreground = textColor ?? context.palette.onPrimary;
     return SizedBox(
       width: double.infinity,
       height: 56,
@@ -31,7 +33,7 @@ class AppTextButton extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           elevation: 0,
           backgroundColor: backgroundColor,
-          foregroundColor: textColor,
+          foregroundColor: foreground,
           disabledBackgroundColor: backgroundColor.withValues(alpha: 0.7),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8),
@@ -42,15 +44,15 @@ class AppTextButton extends StatelessWidget {
         ),
         onPressed: isLoading ? null : onPressed,
         child: isLoading
-            ? const SizedBox(
+            ? SizedBox(
                 width: 22,
                 height: 22,
                 child: CircularProgressIndicator(
                   strokeWidth: 2.5,
-                  color: AppColors.white,
+                  color: foreground,
                 ),
               )
-            : Text(text, style: TextStyle(fontSize: fontSize, color: textColor)),
+            : Text(text, style: TextStyle(fontSize: fontSize, color: foreground)),
       ),
     );
   }

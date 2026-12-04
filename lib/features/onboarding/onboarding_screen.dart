@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_assets.dart';
-import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_palette.dart';
+import '../../core/widgets/app_logo.dart';
 import '../../core/widgets/app_text_button.dart';
 
 class OnBoardingScreen extends StatelessWidget {
@@ -15,17 +16,19 @@ class OnBoardingScreen extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           Image.asset(AppAssets.welcomeBg, fit: BoxFit.cover),
+          if (context.isDark)
+            Container(color: Colors.black.withValues(alpha: 0.6)),
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 22),
               child: Column(
                 children: [
                   const SizedBox(height: 90),
-                  Image.asset(AppAssets.logo, width: 210),
+                  const AppLogo(),
                   const SizedBox(height: 14),
-                  const Text(
+                  Text(
                     'Order Your Book Now!',
-                    style: TextStyle(fontSize: 18, color: AppColors.darkColor),
+                    style: TextStyle(fontSize: 18, color: context.palette.text),
                   ),
                   const Spacer(),
                   AppTextButton(
@@ -36,9 +39,9 @@ class OnBoardingScreen extends StatelessWidget {
                   const SizedBox(height: 15),
                   AppTextButton(
                     text: 'Register',
-                    backgroundColor: AppColors.white,
-                    textColor: AppColors.darkColor,
-                    borderColor: AppColors.darkColor,
+                    backgroundColor: context.palette.surface,
+                    textColor: context.palette.text,
+                    borderColor: context.palette.text,
                     onPressed: () =>
                         Navigator.pushNamed(context, AppRoutes.registerScreen),
                   ),

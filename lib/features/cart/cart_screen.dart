@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_palette.dart';
 import '../../core/widgets/app_text_button.dart';
 import 'cubit/cart_cubit.dart';
 import 'cubit/cart_state.dart';
@@ -26,15 +27,15 @@ class CartScreen extends StatelessWidget {
     return SafeArea(
       child: Column(
         children: [
-          const Padding(
-            padding: EdgeInsets.only(top: 12, bottom: 16),
+          Padding(
+            padding: const EdgeInsets.only(top: 12, bottom: 16),
             child: Text(
               'My Cart',
               style: TextStyle(
                 fontSize: 24,
                 height: 1.3,
                 letterSpacing: -0.24,
-                color: AppColors.darkColor,
+                color: context.palette.text,
               ),
             ),
           ),
@@ -58,9 +59,9 @@ class CartScreen extends StatelessWidget {
                           Text(
                             message,
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 16,
-                              color: AppColors.darkGray,
+                              color: context.palette.subText,
                             ),
                           ),
                           const SizedBox(height: 20),
@@ -77,20 +78,20 @@ class CartScreen extends StatelessWidget {
                         color: AppColors.primaryColor,
                         onRefresh: cubit.loadCart,
                         child: ListView(
-                          children: const [
-                            SizedBox(height: 180),
+                          children: [
+                            const SizedBox(height: 180),
                             Icon(
                               Icons.shopping_cart_outlined,
                               size: 70,
-                              color: AppColors.gray,
+                              color: context.palette.hint,
                             ),
-                            SizedBox(height: 16),
+                            const SizedBox(height: 16),
                             Text(
                               'Your cart is empty',
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: 20,
-                                color: AppColors.darkGray,
+                                color: context.palette.subText,
                               ),
                             ),
                           ],
@@ -148,7 +149,7 @@ class CartScreen extends StatelessWidget {
                                 style: GoogleFonts.nunitoSans(
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
-                                  color: const Color(0xFF808080),
+                                  color: context.palette.subText,
                                 ),
                               ),
                               const Spacer(),
@@ -157,7 +158,7 @@ class CartScreen extends StatelessWidget {
                                 style: GoogleFonts.nunitoSans(
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
-                                  color: const Color(0xFF303030),
+                                  color: context.palette.text,
                                 ),
                               ),
                             ],

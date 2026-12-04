@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../data/models/cart_model.dart';
 
 class CartItemCard extends StatelessWidget {
@@ -20,7 +21,11 @@ class CartItemCard extends StatelessWidget {
   final VoidCallback onDecrease;
   final VoidCallback onRemove;
 
-  Widget _counterButton(IconData icon, VoidCallback onTap) {
+  Widget _counterButton(
+    BuildContext context,
+    IconData icon,
+    VoidCallback onTap,
+  ) {
     return InkWell(
       onTap: isUpdating ? null : onTap,
       borderRadius: BorderRadius.circular(6),
@@ -28,10 +33,10 @@ class CartItemCard extends StatelessWidget {
         width: 30,
         height: 30,
         decoration: BoxDecoration(
-          color: AppColors.border.withValues(alpha: 0.4),
+          color: context.palette.border.withValues(alpha: 0.4),
           borderRadius: BorderRadius.circular(6),
         ),
-        child: Icon(icon, size: 18, color: AppColors.darkColor),
+        child: Icon(icon, size: 18, color: context.palette.text),
       ),
     );
   }
@@ -41,9 +46,9 @@ class CartItemCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(9),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: context.palette.surface,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: context.palette.border),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,7 +63,7 @@ class CartItemCard extends StatelessWidget {
               errorBuilder: (_, _, _) => Container(
                 width: 94,
                 height: 106,
-                color: AppColors.background,
+                color: context.palette.background,
                 child: const Icon(Icons.image_not_supported_outlined),
               ),
             ),
@@ -76,19 +81,19 @@ class CartItemCard extends StatelessWidget {
                         item.title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 18,
-                          color: Color(0xFF606060),
+                          color: context.palette.text,
                         ),
                       ),
                     ),
                     InkWell(
                       onTap: isUpdating ? null : onRemove,
                       customBorder: const CircleBorder(),
-                      child: const Icon(
+                      child: Icon(
                         Icons.highlight_off,
                         size: 24,
-                        color: AppColors.darkColor,
+                        color: context.palette.text,
                       ),
                     ),
                   ],
@@ -96,15 +101,15 @@ class CartItemCard extends StatelessWidget {
                 const SizedBox(height: 10),
                 Text(
                   'EGP ${item.price}',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 16,
-                    color: Color(0xFF303030),
+                    color: context.palette.text,
                   ),
                 ),
                 const SizedBox(height: 18),
                 Row(
                   children: [
-                    _counterButton(Icons.add, onIncrease),
+                    _counterButton(context, Icons.add, onIncrease),
                     SizedBox(
                       width: 44,
                       child: isUpdating
@@ -125,17 +130,17 @@ class CartItemCard extends StatelessWidget {
                                 fontSize: 18,
                                 fontWeight: FontWeight.w600,
                                 letterSpacing: 0.9,
-                                color: AppColors.darkColor,
+                                color: context.palette.text,
                               ),
                             ),
                     ),
-                    _counterButton(Icons.remove, onDecrease),
+                    _counterButton(context, Icons.remove, onDecrease),
                     const Spacer(),
                     Text(
                       'EGP ${item.total}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 16,
-                        color: Color(0xFF303030),
+                        color: context.palette.text,
                       ),
                     ),
                   ],

@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_assets.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_palette.dart';
 import '../../core/widgets/app_back_button.dart';
 import '../../core/widgets/app_text_button.dart';
 import '../../core/widgets/app_text_form_field.dart';
@@ -37,7 +38,7 @@ class _LoginScreenState extends State<LoginScreen> {
       ..showSnackBar(
         SnackBar(
           content: Text(message),
-          backgroundColor: isError ? AppColors.error : AppColors.darkColor,
+          backgroundColor: isError ? AppColors.error : context.palette.text,
         ),
       );
   }
@@ -54,7 +55,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: BlocConsumer<LoginCubit, LoginState>(
           listener: (context, state) {
@@ -80,15 +81,15 @@ class _LoginScreenState extends State<LoginScreen> {
                     const SizedBox(height: 12),
                     const AppBackButton(),
                     const SizedBox(height: 28),
-                    const Padding(
-                      padding: EdgeInsets.only(right: 50),
+                    Padding(
+                      padding: const EdgeInsets.only(right: 50),
                       child: Text(
                         'Welcome back! Glad to see you, Again!',
                         style: TextStyle(
                           fontSize: 30,
                           height: 1.3,
                           letterSpacing: -0.3,
-                          color: AppColors.darkColor,
+                          color: context.palette.text,
                         ),
                       ),
                     ),
@@ -119,7 +120,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           _isPasswordHidden
                               ? Icons.visibility
                               : Icons.visibility_off,
-                          color: AppColors.darkGray,
+                          color: context.palette.subText,
                           size: 22,
                         ),
                       ),
@@ -143,11 +144,11 @@ class _LoginScreenState extends State<LoginScreen> {
                           minimumSize: Size.zero,
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         ),
-                        child: const Text(
+                        child: Text(
                           'Forgot Password?',
                           style: TextStyle(
                             fontSize: 14,
-                            color: AppColors.darkGray,
+                            color: context.palette.subText,
                           ),
                         ),
                       ),
@@ -159,20 +160,20 @@ class _LoginScreenState extends State<LoginScreen> {
                       onPressed: _login,
                     ),
                     const SizedBox(height: 34),
-                    const Row(
+                    Row(
                       children: [
-                        Expanded(child: Divider(color: AppColors.border)),
+                        Expanded(child: Divider(color: context.palette.border)),
                         Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 16),
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
                           child: Text(
                             'Or',
                             style: TextStyle(
                               fontSize: 14,
-                              color: AppColors.darkGray,
+                              color: context.palette.subText,
                             ),
                           ),
                         ),
-                        Expanded(child: Divider(color: AppColors.border)),
+                        Expanded(child: Divider(color: context.palette.border)),
                       ],
                     ),
                     const SizedBox(height: 20),
@@ -184,7 +185,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     const SizedBox(height: 15),
                     SocialButton(
                       text: 'Sign in with Apple',
-                      icon: const Icon(Icons.apple, color: Colors.black),
+                      icon: Icon(Icons.apple, color: context.palette.text),
                       onTap: () => _showMessage('Coming soon'),
                     ),
                     const SizedBox(height: 60),
@@ -192,11 +193,11 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Text(
+                          Text(
                             'Don’t have an account? ',
                             style: TextStyle(
                               fontSize: 14,
-                              color: AppColors.darkColor,
+                              color: context.palette.text,
                             ),
                           ),
                           GestureDetector(

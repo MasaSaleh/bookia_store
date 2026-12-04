@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 
 class AppBackButton extends StatelessWidget {
   const AppBackButton({super.key, this.onTap});
@@ -16,14 +16,14 @@ class AppBackButton extends StatelessWidget {
         width: 41,
         height: 41,
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: context.palette.surface,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: context.palette.border),
         ),
-        child: const Icon(
+        child: Icon(
           Icons.arrow_back_ios_new,
           size: 18,
-          color: AppColors.darkColor,
+          color: context.palette.text,
         ),
       ),
     );

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_palette.dart';
 import '../../core/widgets/app_back_button.dart';
 
 class InfoScreen extends StatelessWidget {
@@ -47,7 +47,7 @@ class InfoScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final items = _content[title] ?? const [];
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.symmetric(horizontal: 22),
@@ -60,9 +60,9 @@ class InfoScreen extends StatelessWidget {
                   child: Text(
                     title,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 24,
-                      color: AppColors.darkColor,
+                      color: context.palette.text,
                     ),
                   ),
                 ),
@@ -74,27 +74,27 @@ class InfoScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: AppColors.white,
+                  color: context.palette.surface,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: AppColors.border),
+                  border: Border.all(color: context.palette.border),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       heading,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 18,
-                        color: AppColors.darkColor,
+                        color: context.palette.text,
                       ),
                     ),
                     const SizedBox(height: 6),
                     Text(
                       body,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 14,
                         height: 1.5,
-                        color: AppColors.darkGray,
+                        color: context.palette.subText,
                       ),
                     ),
                   ],

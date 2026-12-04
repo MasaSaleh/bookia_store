@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../data/models/category_model.dart';
 
 class HomeSlider extends StatefulWidget {
@@ -66,7 +67,7 @@ class _HomeSliderState extends State<HomeSlider> {
                         item.image,
                         fit: BoxFit.cover,
                         errorBuilder: (_, _, _) =>
-                            Container(color: AppColors.border),
+                            Container(color: context.palette.border),
                       ),
                       Container(
                         alignment: Alignment.bottomLeft,
@@ -82,7 +83,7 @@ class _HomeSliderState extends State<HomeSlider> {
                           item.name,
                           style: const TextStyle(
                             fontSize: 20,
-                            color: AppColors.white,
+                            color: Colors.white,
                           ),
                         ),
                       ),
@@ -106,7 +107,7 @@ class _HomeSliderState extends State<HomeSlider> {
               decoration: BoxDecoration(
                 color: isActive
                     ? AppColors.primaryColor
-                    : const Color(0xFFD9D9D9),
+                    : context.palette.avatar,
                 borderRadius: BorderRadius.circular(10),
               ),
             );

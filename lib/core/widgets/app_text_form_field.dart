@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 
 class AppTextFormField extends StatelessWidget {
   const AppTextFormField({
@@ -37,15 +38,15 @@ class AppTextFormField extends StatelessWidget {
       validator: validator,
       keyboardType: keyboardType,
       textInputAction: textInputAction,
-      style: const TextStyle(fontSize: 15, color: AppColors.darkColor),
+      style: TextStyle(fontSize: 15, color: context.palette.text),
       decoration: InputDecoration(
         hintText: hintText,
-        hintStyle: const TextStyle(fontSize: 15, color: AppColors.gray),
+        hintStyle: TextStyle(fontSize: 15, color: context.palette.hint),
         filled: true,
-        fillColor: AppColors.white,
+        fillColor: context.palette.surface,
         contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
         suffixIcon: suffixIcon,
-        enabledBorder: _border(AppColors.border),
+        enabledBorder: _border(context.palette.border),
         focusedBorder: _border(AppColors.primaryColor),
         errorBorder: _border(AppColors.error),
         focusedErrorBorder: _border(AppColors.error),

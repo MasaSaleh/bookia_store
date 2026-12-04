@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../core/helpers/cache_helper.dart';
 import '../../core/routing/app_routes.dart';
-import '../../core/theme/app_assets.dart';
-import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_palette.dart';
+import '../../core/widgets/app_logo.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -30,16 +30,16 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.background,
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Image.asset(AppAssets.logo, width: 210),
+            const AppLogo(),
             const SizedBox(height: 14),
-            const Text(
+            Text(
               'Order Your Book Now!',
-              style: TextStyle(fontSize: 18, color: AppColors.darkColor),
+              style: TextStyle(fontSize: 18, color: context.palette.text),
             ),
           ],
         ),

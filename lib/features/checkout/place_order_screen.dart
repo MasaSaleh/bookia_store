@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_palette.dart';
 import '../../core/widgets/app_back_button.dart';
 import '../../core/widgets/app_text_button.dart';
 import '../../core/widgets/app_text_form_field.dart';
@@ -85,7 +86,7 @@ class _PlaceOrderScreenState extends State<PlaceOrderScreen> {
     final cart = cartState is CartLoaded ? cartState.cart : null;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: BlocConsumer<PlaceOrderCubit, PlaceOrderState>(
           listener: (context, state) {
@@ -121,22 +122,22 @@ class _PlaceOrderScreenState extends State<PlaceOrderScreen> {
                           const SizedBox(height: 12),
                           const AppBackButton(),
                           const SizedBox(height: 24),
-                          const Text(
+                          Text(
                             'Place Your Order',
                             style: TextStyle(
                               fontSize: 30,
                               height: 1.3,
                               letterSpacing: -0.3,
-                              color: AppColors.darkColor,
+                              color: context.palette.text,
                             ),
                           ),
                           const SizedBox(height: 10),
-                          const Text(
+                          Text(
                             'Please enter your delivery details to complete your order.',
                             style: TextStyle(
                               fontSize: 16,
                               height: 1.5,
-                              color: AppColors.gray,
+                              color: context.palette.hint,
                             ),
                           ),
                           const SizedBox(height: 28),
@@ -164,28 +165,28 @@ class _PlaceOrderScreenState extends State<PlaceOrderScreen> {
                           const SizedBox(height: 12),
                           DropdownButtonFormField<String>(
                             initialValue: _governorate,
-                            icon: const Icon(
+                            icon: Icon(
                               Icons.keyboard_arrow_down,
-                              color: AppColors.gray,
+                              color: context.palette.hint,
                             ),
-                            dropdownColor: AppColors.white,
-                            style: const TextStyle(
+                            dropdownColor: context.palette.surface,
+                            style: TextStyle(
                               fontSize: 15,
-                              color: AppColors.darkColor,
+                              color: context.palette.text,
                             ),
                             decoration: InputDecoration(
                               hintText: 'Governorate',
-                              hintStyle: const TextStyle(
+                              hintStyle: TextStyle(
                                 fontSize: 15,
-                                color: AppColors.gray,
+                                color: context.palette.hint,
                               ),
                               filled: true,
-                              fillColor: AppColors.white,
+                              fillColor: context.palette.surface,
                               contentPadding: const EdgeInsets.symmetric(
                                 horizontal: 18,
                                 vertical: 18,
                               ),
-                              enabledBorder: _border(AppColors.border),
+                              enabledBorder: _border(context.palette.border),
                               focusedBorder: _border(AppColors.primaryColor),
                               errorBorder: _border(AppColors.error),
                               focusedErrorBorder: _border(AppColors.error),
@@ -217,7 +218,7 @@ class _PlaceOrderScreenState extends State<PlaceOrderScreen> {
                           style: GoogleFonts.nunitoSans(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
-                            color: const Color(0xFF808080),
+                            color: context.palette.subText,
                           ),
                         ),
                         const Spacer(),
@@ -226,7 +227,7 @@ class _PlaceOrderScreenState extends State<PlaceOrderScreen> {
                           style: GoogleFonts.nunitoSans(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
-                            color: const Color(0xFF303030),
+                            color: context.palette.text,
                           ),
                         ),
                       ],

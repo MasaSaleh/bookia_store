@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_palette.dart';
 import '../cart/cart_screen.dart';
 import '../cart/cubit/cart_cubit.dart';
 import '../home/home_screen.dart';
@@ -42,15 +43,15 @@ class _MainScreenState extends State<MainScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.palette.background,
       body: IndexedStack(index: _index, children: _pages),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _index,
         onTap: _onTabTap,
         type: BottomNavigationBarType.fixed,
-        backgroundColor: AppColors.white,
+        backgroundColor: context.palette.surface,
         selectedItemColor: AppColors.primaryColor,
-        unselectedItemColor: AppColors.darkColor,
+        unselectedItemColor: context.palette.text,
         showSelectedLabels: false,
         showUnselectedLabels: false,
         elevation: 0,

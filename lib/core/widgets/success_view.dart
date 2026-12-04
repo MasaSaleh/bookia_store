@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 import 'app_text_button.dart';
 
 class SuccessView extends StatelessWidget {
@@ -21,7 +21,7 @@ class SuccessView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 22),
@@ -33,9 +33,9 @@ class SuccessView extends StatelessWidget {
               Text(
                 title,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 34,
-                  color: AppColors.darkColor,
+                  color: context.palette.text,
                 ),
               ),
               const SizedBox(height: 12),
@@ -45,7 +45,7 @@ class SuccessView extends StatelessWidget {
                 style: GoogleFonts.nunitoSans(
                   fontSize: 17,
                   height: 1.5,
-                  color: const Color(0xFF606060),
+                  color: context.palette.subText,
                 ),
               ),
               const SizedBox(height: 50),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_palette.dart';
 import '../../core/widgets/app_back_button.dart';
 import '../../core/widgets/app_text_button.dart';
 import '../cart/cubit/cart_cubit.dart';
@@ -42,7 +43,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     final product = widget.product;
     final price = product.priceAfterDiscount ?? product.price;
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Column(
           children: [
@@ -63,7 +64,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                           isSaved ? Icons.bookmark : Icons.bookmark_border,
                           color: isSaved
                               ? AppColors.primaryColor
-                              : AppColors.darkColor,
+                              : context.palette.text,
                         ),
                       );
                     },
@@ -87,7 +88,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                         errorBuilder: (_, _, _) => Container(
                           width: 183,
                           height: 271,
-                          color: AppColors.border,
+                          color: context.palette.border,
                           child: const Icon(Icons.image_not_supported_outlined),
                         ),
                       ),
@@ -96,10 +97,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     Text(
                       product.title,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 30,
                         height: 1.4,
-                        color: Colors.black,
+                        color: context.palette.text,
                       ),
                     ),
                     Text(
@@ -115,10 +116,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     Text(
                       product.description,
                       textAlign: TextAlign.justify,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         height: 1.85,
-                        color: Colors.black,
+                        color: context.palette.text,
                       ),
                     ),
                     const SizedBox(height: 24),
@@ -133,9 +134,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   Expanded(
                     child: Text(
                       'EGP $price',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 24,
-                        color: AppColors.darkColor,
+                        color: context.palette.text,
                       ),
                     ),
                   ),
@@ -144,7 +145,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     child: AppTextButton(
                       text: 'Add To Cart',
                       fontSize: 20,
-                      backgroundColor: AppColors.darkColor,
+                      backgroundColor: context.palette.text,
+                      textColor: context.palette.surface,
                       isLoading: _isAdding,
                       onPressed: _addToCart,
                     ),

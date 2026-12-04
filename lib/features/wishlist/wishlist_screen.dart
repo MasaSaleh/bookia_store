@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_palette.dart';
 import '../../core/widgets/app_text_button.dart';
 import 'cubit/wishlist_cubit.dart';
 import 'cubit/wishlist_state.dart';
@@ -16,15 +17,15 @@ class WishlistScreen extends StatelessWidget {
     return SafeArea(
       child: Column(
         children: [
-          const Padding(
-            padding: EdgeInsets.only(top: 12, bottom: 16),
+          Padding(
+            padding: const EdgeInsets.only(top: 12, bottom: 16),
             child: Text(
               'Wishlist',
               style: TextStyle(
                 fontSize: 24,
                 height: 1.3,
                 letterSpacing: -0.24,
-                color: AppColors.darkColor,
+                color: context.palette.text,
               ),
             ),
           ),
@@ -48,9 +49,9 @@ class WishlistScreen extends StatelessWidget {
                           Text(
                             message,
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 16,
-                              color: AppColors.darkGray,
+                              color: context.palette.subText,
                             ),
                           ),
                           const SizedBox(height: 20),
@@ -67,20 +68,20 @@ class WishlistScreen extends StatelessWidget {
                         color: AppColors.primaryColor,
                         onRefresh: cubit.loadWishlist,
                         child: ListView(
-                          children: const [
-                            SizedBox(height: 180),
+                          children: [
+                            const SizedBox(height: 180),
                             Icon(
                               Icons.bookmark_border,
                               size: 70,
-                              color: AppColors.gray,
+                              color: context.palette.hint,
                             ),
-                            SizedBox(height: 16),
+                            const SizedBox(height: 16),
                             Text(
                               'Your wishlist is empty',
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: 20,
-                                color: AppColors.darkGray,
+                                color: context.palette.subText,
                               ),
                             ),
                           ],

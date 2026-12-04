@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 import 'app_back_button.dart';
 
 class FormPage extends StatelessWidget {
@@ -22,7 +22,7 @@ class FormPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Column(
           children: [
@@ -44,21 +44,21 @@ class FormPage extends StatelessWidget {
                       title,
                       textAlign:
                           centerTitle ? TextAlign.center : TextAlign.start,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 30,
                         height: 1.3,
                         letterSpacing: -0.3,
-                        color: AppColors.darkColor,
+                        color: context.palette.text,
                       ),
                     ),
                     if (subtitle != null) ...[
                       const SizedBox(height: 10),
                       Text(
                         subtitle!,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           height: 1.5,
-                          color: AppColors.gray,
+                          color: context.palette.hint,
                         ),
                       ),
                     ],

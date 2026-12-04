@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_palette.dart';
 import '../../core/widgets/app_text_button.dart';
 import '../cart/cubit/cart_cubit.dart';
 import 'cubit/home_cubit.dart';
@@ -50,9 +51,9 @@ class HomeScreen extends StatelessWidget {
                           Text(
                             message,
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 16,
-                              color: AppColors.darkGray,
+                              color: context.palette.subText,
                             ),
                           ),
                           const SizedBox(height: 20),
@@ -73,16 +74,16 @@ class HomeScreen extends StatelessWidget {
                           SliverToBoxAdapter(
                             child: HomeSlider(categories: categories),
                           ),
-                          const SliverToBoxAdapter(
+                          SliverToBoxAdapter(
                             child: Padding(
-                              padding: EdgeInsets.fromLTRB(19, 24, 19, 16),
+                              padding: const EdgeInsets.fromLTRB(19, 24, 19, 16),
                               child: Text(
                                 'Best Seller',
                                 style: TextStyle(
                                   fontSize: 24,
                                   height: 1.3,
                                   letterSpacing: -0.24,
-                                  color: AppColors.darkColor,
+                                  color: context.palette.text,
                                 ),
                               ),
                             ),

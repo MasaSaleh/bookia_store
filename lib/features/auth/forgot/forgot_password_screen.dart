@@ -6,6 +6,7 @@ import '../../../core/cubit/request_state.dart';
 import '../../../core/helpers/request_listener.dart';
 import '../../../core/routing/app_routes.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/widgets/app_text_button.dart';
 import '../../../core/widgets/app_text_form_field.dart';
 import '../../../core/widgets/form_page.dart';
@@ -60,9 +61,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             bottom: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Text(
+                Text(
                   'Remember Password? ',
-                  style: TextStyle(fontSize: 14, color: AppColors.darkColor),
+                  style: TextStyle(fontSize: 14, color: context.palette.text),
                 ),
                 GestureDetector(
                   onTap: () => Navigator.pop(context),

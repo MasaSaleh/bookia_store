@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../home/data/models/product_model.dart';
 
 class SearchProductCard extends StatelessWidget {
@@ -27,9 +28,9 @@ class SearchProductCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: context.palette.surface,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: context.palette.border),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -44,7 +45,7 @@ class SearchProductCard extends StatelessWidget {
                         product.imageCover,
                         fit: BoxFit.cover,
                         errorBuilder: (_, _, _) => Container(
-                          color: AppColors.background,
+                          color: context.palette.background,
                           child: const Icon(Icons.image_not_supported_outlined),
                         ),
                       ),
@@ -59,7 +60,7 @@ class SearchProductCard extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.all(4),
                         decoration: BoxDecoration(
-                          color: AppColors.white.withValues(alpha: 0.85),
+                          color: context.palette.surface.withValues(alpha: 0.85),
                           shape: BoxShape.circle,
                         ),
                         child: Icon(
@@ -67,7 +68,7 @@ class SearchProductCard extends StatelessWidget {
                           size: 20,
                           color: isBookmarked
                               ? AppColors.primaryColor
-                              : AppColors.darkColor,
+                              : context.palette.text,
                         ),
                       ),
                     ),
@@ -80,7 +81,7 @@ class SearchProductCard extends StatelessWidget {
               product.title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 18, color: AppColors.darkColor),
+              style: TextStyle(fontSize: 18, color: context.palette.text),
             ),
             const SizedBox(height: 8),
             Row(
@@ -88,9 +89,9 @@ class SearchProductCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     'EGP $price',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 16,
-                      color: AppColors.darkColor,
+                      color: context.palette.text,
                     ),
                   ),
                 ),
@@ -102,12 +103,12 @@ class SearchProductCard extends StatelessWidget {
                     height: 28,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: AppColors.darkColor,
+                      color: context.palette.text,
                       borderRadius: BorderRadius.circular(4),
                     ),
-                    child: const Text(
+                    child: Text(
                       'Buy',
-                      style: TextStyle(fontSize: 14, color: AppColors.white),
+                      style: TextStyle(fontSize: 14, color: context.palette.surface),
                     ),
                   ),
                 ),

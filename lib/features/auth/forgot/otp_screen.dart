@@ -8,6 +8,7 @@ import '../../../core/cubit/request_state.dart';
 import '../../../core/helpers/request_listener.dart';
 import '../../../core/routing/app_routes.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../../core/widgets/app_text_button.dart';
 import '../../../core/widgets/form_page.dart';
 import '../data/repo/auth_repo.dart';
@@ -83,16 +84,16 @@ class _OtpScreenState extends State<OtpScreen> {
         maxLength: 1,
         inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         onChanged: (v) => _onChanged(index, v),
-        style: const TextStyle(fontSize: 22, color: AppColors.darkColor),
+        style: TextStyle(fontSize: 22, color: context.palette.text),
         decoration: InputDecoration(
           counterText: '',
           filled: true,
-          fillColor: AppColors.white,
+          fillColor: context.palette.surface,
           contentPadding: EdgeInsets.zero,
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8),
             borderSide: BorderSide(
-              color: filled ? AppColors.primaryColor : AppColors.border,
+              color: filled ? AppColors.primaryColor : context.palette.border,
             ),
           ),
           focusedBorder: OutlineInputBorder(
@@ -128,9 +129,9 @@ class _OtpScreenState extends State<OtpScreen> {
           bottom: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Text(
+              Text(
                 'Didn’t received code? ',
-                style: TextStyle(fontSize: 14, color: AppColors.darkColor),
+                style: TextStyle(fontSize: 14, color: context.palette.text),
               ),
               GestureDetector(
                 onTap: _resend,

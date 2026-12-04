@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_palette.dart';
 import '../../core/widgets/app_back_button.dart';
 import '../../core/widgets/app_text_button.dart';
 import '../../core/widgets/app_text_form_field.dart';
@@ -42,7 +43,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       ..showSnackBar(
         SnackBar(
           content: Text(message),
-          backgroundColor: isError ? AppColors.error : AppColors.darkColor,
+          backgroundColor: isError ? AppColors.error : context.palette.text,
         ),
       );
   }
@@ -64,7 +65,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       onPressed: onTap,
       icon: Icon(
         hidden ? Icons.visibility : Icons.visibility_off,
-        color: AppColors.darkGray,
+        color: context.palette.subText,
         size: 22,
       ),
     );
@@ -73,7 +74,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: BlocConsumer<RegisterCubit, RegisterState>(
           listener: (context, state) {
@@ -99,13 +100,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     const SizedBox(height: 12),
                     const AppBackButton(),
                     const SizedBox(height: 28),
-                    const Text(
+                    Text(
                       'Hello! Register to get started',
                       style: TextStyle(
                         fontSize: 30,
                         height: 1.3,
                         letterSpacing: -0.3,
-                        color: AppColors.darkColor,
+                        color: context.palette.text,
                       ),
                     ),
                     const SizedBox(height: 32),
@@ -199,11 +200,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Text(
+                          Text(
                             'Already have an account? ',
                             style: TextStyle(
                               fontSize: 14,
-                              color: AppColors.darkColor,
+                              color: context.palette.text,
                             ),
                           ),
                           GestureDetector(

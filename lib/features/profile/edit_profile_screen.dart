@@ -5,7 +5,7 @@ import '../../core/cubit/request_cubit.dart';
 import '../../core/cubit/request_state.dart';
 import '../../core/helpers/cache_helper.dart';
 import '../../core/helpers/request_listener.dart';
-import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_palette.dart';
 import '../../core/widgets/app_text_button.dart';
 import '../../core/widgets/app_text_form_field.dart';
 import '../../core/widgets/form_page.dart';
@@ -70,12 +70,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             children: [
               CircleAvatar(
                 radius: 60,
-                backgroundColor: const Color(0xFFD9D9D9),
+                backgroundColor: context.palette.avatar,
                 child: Text(
                   name.isEmpty ? '?' : name[0].toUpperCase(),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 44,
-                    color: AppColors.darkColor,
+                    color: context.palette.text,
                   ),
                 ),
               ),

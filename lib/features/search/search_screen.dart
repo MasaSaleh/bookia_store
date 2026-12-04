@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_palette.dart';
 import '../../core/widgets/app_back_button.dart';
 import '../../core/widgets/app_text_button.dart';
 import '../cart/cubit/cart_cubit.dart';
@@ -24,7 +25,7 @@ class SearchScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -39,26 +40,26 @@ class SearchScreen extends StatelessWidget {
                 autofocus: true,
                 textInputAction: TextInputAction.search,
                 onChanged: context.read<SearchCubit>().search,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 15,
-                  color: AppColors.darkColor,
+                  color: context.palette.text,
                 ),
                 decoration: InputDecoration(
                   hintText: 'Search Store',
-                  hintStyle: const TextStyle(
+                  hintStyle: TextStyle(
                     fontSize: 15,
-                    color: AppColors.darkGray,
+                    color: context.palette.subText,
                   ),
-                  prefixIcon: const Icon(
+                  prefixIcon: Icon(
                     Icons.search,
-                    color: AppColors.darkColor,
+                    color: context.palette.text,
                   ),
                   filled: true,
-                  fillColor: AppColors.white,
+                  fillColor: context.palette.surface,
                   contentPadding: const EdgeInsets.symmetric(vertical: 14),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: AppColors.border),
+                    borderSide: BorderSide(color: context.palette.border),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -88,9 +89,9 @@ class SearchScreen extends StatelessWidget {
                             Text(
                               message,
                               textAlign: TextAlign.center,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 16,
-                                color: AppColors.darkGray,
+                                color: context.palette.subText,
                               ),
                             ),
                             const SizedBox(height: 20),
@@ -104,12 +105,12 @@ class SearchScreen extends StatelessWidget {
                       );
                     case SearchLoaded(:final results):
                       if (results.isEmpty) {
-                        return const Center(
+                        return Center(
                           child: Text(
                             'No results found',
                             style: TextStyle(
                               fontSize: 18,
-                              color: AppColors.darkGray,
+                              color: context.palette.subText,
                             ),
                           ),
                         );

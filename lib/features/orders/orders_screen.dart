@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_palette.dart';
 import '../../core/widgets/app_back_button.dart';
 import '../../core/widgets/app_text_button.dart';
 import '../profile/cubit/orders_cubit.dart';
@@ -24,12 +25,12 @@ class OrdersScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.palette.background,
       body: SafeArea(
         child: Column(
           children: [
-            const Padding(
-              padding: EdgeInsets.fromLTRB(24, 12, 24, 20),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 12, 24, 20),
               child: Row(
                 children: [
                   AppBackButton(),
@@ -39,11 +40,11 @@ class OrdersScreen extends StatelessWidget {
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 20,
-                        color: AppColors.darkColor,
+                        color: context.palette.text,
                       ),
                     ),
                   ),
-                  SizedBox(width: 41),
+                  const SizedBox(width: 41),
                 ],
               ),
             ),
@@ -67,9 +68,9 @@ class OrdersScreen extends StatelessWidget {
                             Text(
                               message,
                               textAlign: TextAlign.center,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 16,
-                                color: AppColors.darkGray,
+                                color: context.palette.subText,
                               ),
                             ),
                             const SizedBox(height: 20),
@@ -82,12 +83,12 @@ class OrdersScreen extends StatelessWidget {
                       );
                     case OrdersLoaded(:final orders):
                       if (orders.isEmpty) {
-                        return const Center(
+                        return Center(
                           child: Text(
                             'You have no orders yet',
                             style: TextStyle(
                               fontSize: 18,
-                              color: AppColors.darkGray,
+                              color: context.palette.subText,
                             ),
                           ),
                         );
@@ -136,10 +137,10 @@ class _OrderCard extends StatelessWidget {
         ? const Color(0xFF1BC47D)
         : AppColors.primaryColor;
     return Material(
-      color: AppColors.white,
+      color: context.palette.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(8),
-        side: const BorderSide(color: AppColors.border),
+        side: BorderSide(color: context.palette.border),
       ),
       child: InkWell(
         onTap: onTap,
@@ -156,7 +157,7 @@ class _OrderCard extends StatelessWidget {
                       style: GoogleFonts.nunitoSans(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
-                        color: Colors.black,
+                        color: context.palette.text,
                       ),
                     ),
                   ),
@@ -164,13 +165,13 @@ class _OrderCard extends StatelessWidget {
                     formatDate(order.createdAt),
                     style: GoogleFonts.nunitoSans(
                       fontSize: 14,
-                      color: const Color(0xFF909090),
+                      color: context.palette.subText,
                     ),
                   ),
                 ],
               ),
             ),
-            const Divider(height: 1, color: AppColors.border),
+            Divider(height: 1, color: context.palette.border),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
               child: Row(
@@ -188,7 +189,7 @@ class _OrderCard extends StatelessWidget {
                     'Total Amount: ',
                     style: GoogleFonts.nunitoSans(
                       fontSize: 15,
-                      color: const Color(0xFF808080),
+                      color: context.palette.subText,
                     ),
                   ),
                   Text(
@@ -196,7 +197,7 @@ class _OrderCard extends StatelessWidget {
                     style: GoogleFonts.nunitoSans(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      color: Colors.black,
+                      color: context.palette.text,
                     ),
                   ),
                 ],

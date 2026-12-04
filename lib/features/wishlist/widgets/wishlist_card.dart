@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../../home/data/models/product_model.dart';
 
 class WishlistCard extends StatelessWidget {
@@ -23,9 +23,9 @@ class WishlistCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: context.palette.surface,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: context.palette.border),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -39,7 +39,7 @@ class WishlistCard extends StatelessWidget {
                     product.imageCover,
                     fit: BoxFit.cover,
                     errorBuilder: (_, _, _) => Container(
-                      color: AppColors.background,
+                      color: context.palette.background,
                       child: const Icon(Icons.image_not_supported_outlined),
                     ),
                   ),
@@ -51,7 +51,7 @@ class WishlistCard extends StatelessWidget {
               product.title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 18, color: AppColors.darkColor),
+              style: TextStyle(fontSize: 18, color: context.palette.text),
             ),
             const SizedBox(height: 10),
             Row(
@@ -59,19 +59,19 @@ class WishlistCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     'EGP $price',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 16,
-                      color: AppColors.darkColor,
+                      color: context.palette.text,
                     ),
                   ),
                 ),
                 InkWell(
                   onTap: onRemove,
                   customBorder: const CircleBorder(),
-                  child: const Icon(
+                  child: Icon(
                     Icons.highlight_off,
                     size: 24,
-                    color: AppColors.darkColor,
+                    color: context.palette.text,
                   ),
                 ),
               ],

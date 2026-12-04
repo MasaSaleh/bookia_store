@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_palette.dart';
 import '../../core/widgets/app_back_button.dart';
 import '../profile/data/models/order_model.dart';
 import 'orders_screen.dart';
@@ -11,26 +12,32 @@ class OrderDetailsScreen extends StatelessWidget {
 
   final OrderModel order;
 
-  TextStyle _style({
+  TextStyle _style(
+    BuildContext context, {
     double size = 15,
     FontWeight weight = FontWeight.normal,
-    Color color = const Color(0xFF303030),
+    Color? color,
   }) {
     return GoogleFonts.nunitoSans(
       fontSize: size,
       fontWeight: weight,
-      color: color,
+      color: color ?? context.palette.text,
     );
   }
 
-  Widget _row(String label, String value, {bool bold = false}) {
+  Widget _row(
+    BuildContext context,
+    String label,
+    String value, {
+    bool bold = false,
+  }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: Row(
         children: [
-          Text(label, style: _style(weight: bold ? FontWeight.bold : FontWeight.normal)),
+          Text(label, style: _style(context, weight: bold ? FontWeight.bold : FontWeight.normal)),
           const Spacer(),
-          Text(value, style: _style(weight: FontWeight.bold)),
+          Text(value, style: _style(context, weight: FontWeight.bold)),
         ],
       ),
     );
@@ -39,7 +46,7 @@ class OrderDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: context.palette.surface,
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -52,7 +59,7 @@ class OrderDetailsScreen extends StatelessWidget {
                   child: Text(
                     '#${order.id}',
                     textAlign: TextAlign.center,
-                    style: _style(size: 18, weight: FontWeight.w600),
+                    style: _style(context, size: 18, weight: FontWeight.w600),
                   ),
                 ),
                 const SizedBox(width: 41),
@@ -61,25 +68,25 @@ class OrderDetailsScreen extends StatelessWidget {
             const SizedBox(height: 28),
             Text(
               'Delivery Address',
-              style: _style(size: 18, weight: FontWeight.w600),
+              style: _style(context, size: 18, weight: FontWeight.w600),
             ),
             const SizedBox(height: 12),
             Text(
               order.city,
-              style: _style(size: 16, weight: FontWeight.w600),
+              style: _style(context, size: 16, weight: FontWeight.w600),
             ),
             const SizedBox(height: 4),
             Text(
               '${order.details}\n${order.phone}',
-              style: _style(size: 13, color: const Color(0xFFA7A7A7)),
+              style: _style(context, size: 13, color: context.palette.subText),
             ),
             const SizedBox(height: 8),
             Text(
               'Ordered on ${formatDate(order.createdAt)}',
-              style: _style(size: 13, color: const Color(0xFFA7A7A7)),
+              style: _style(context, size: 13, color: context.palette.subText),
             ),
             const SizedBox(height: 16),
-            const Divider(color: AppColors.border),
+            Divider(color: context.palette.border),
             for (final item in order.items)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
@@ -95,7 +102,7 @@ class OrderDetailsScreen extends StatelessWidget {
                         errorBuilder: (_, _, _) => Container(
                           width: 56,
                           height: 56,
-                          color: AppColors.background,
+                          color: context.palette.background,
                         ),
                       ),
                     ),
@@ -108,7 +115,7 @@ class OrderDetailsScreen extends StatelessWidget {
                             item.title,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: _style(size: 16, weight: FontWeight.w600),
+                            style: _style(context, size: 16, weight: FontWeight.w600),
                           ),
                           const SizedBox(height: 4),
                           Text(
@@ -121,28 +128,28 @@ class OrderDetailsScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    Text('x${item.count}', style: _style(size: 16)),
+                    Text('x${item.count}', style: _style(context, size: 16)),
                   ],
                 ),
               ),
-            const Divider(color: AppColors.border),
+            Divider(color: context.palette.border),
             const SizedBox(height: 16),
             Text(
               'Payment Summary',
-              style: _style(size: 18, weight: FontWeight.w600),
+              style: _style(context, size: 18, weight: FontWeight.w600),
             ),
             const SizedBox(height: 10),
-            _row('Price', 'EGP ${order.itemsPrice}'),
-            _row('Delivery Fee', 'EGP ${order.shippingPrice}'),
-            _row('Tax', 'EGP ${order.taxPrice}'),
-            const Divider(color: AppColors.border),
-            _row('Total', 'EGP ${order.totalOrderPrice}', bold: true),
+            _row(context, 'Price', 'EGP ${order.itemsPrice}'),
+            _row(context, 'Delivery Fee', 'EGP ${order.shippingPrice}'),
+            _row(context, 'Tax', 'EGP ${order.taxPrice}'),
+            Divider(color: context.palette.border),
+            _row(context, 'Total', 'EGP ${order.totalOrderPrice}', bold: true),
             const SizedBox(height: 20),
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AppColors.border),
+                border: Border.all(color: context.palette.border),
               ),
               child: Row(
                 children: [
@@ -154,14 +161,14 @@ class OrderDetailsScreen extends StatelessWidget {
                   Expanded(
                     child: Text(
                       order.paymentMethod == 'cash' ? 'Cash on delivery' : order.paymentMethod,
-                      style: _style(size: 15, weight: FontWeight.w600),
+                      style: _style(context, size: 15, weight: FontWeight.w600),
                     ),
                   ),
                   Text(
                     order.isDelivered
                         ? 'Delivered'
                         : (order.isPaid ? 'Paid' : 'Processing'),
-                    style: _style(
+                    style: _style(context, 
                       size: 14,
                       weight: FontWeight.w600,
                       color: order.isDelivered

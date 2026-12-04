@@ -15,6 +15,7 @@ A Flutter e-commerce app built during the **Mastering Flutter** course (from lec
 - Checkout with cash on delivery
 - My Orders and order details
 - Profile: edit profile, change password, FAQ, contact, privacy, logout
+- Light and Dark theme, switched from Profile and saved across restarts
 
 ## Tech
 
@@ -25,6 +26,7 @@ A Flutter e-commerce app built during the **Mastering Flutter** course (from lec
 | Results & errors | sealed `ApiResult` (`Success` / `Failure`) + central `ErrorHandler` |
 | Navigation | named routes with `AppRoutes` + `AppRouter` |
 | Storage | `shared_preferences` |
+| Theming | `ThemeData` light/dark + `AppPalette` `ThemeExtension`, `ThemeCubit` |
 | Fonts | `google_fonts` (DM Serif Display, Nunito Sans) |
 
 ## Structure

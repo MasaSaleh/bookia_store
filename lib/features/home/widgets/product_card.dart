@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_palette.dart';
 import '../data/models/product_model.dart';
 
 class ProductCard extends StatelessWidget {
@@ -23,9 +24,9 @@ class ProductCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(11),
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: context.palette.surface,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: AppColors.border),
+          border: Border.all(color: context.palette.border),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -40,10 +41,10 @@ class ProductCard extends StatelessWidget {
                     fit: BoxFit.cover,
                     loadingBuilder: (context, child, progress) {
                       if (progress == null) return child;
-                      return Container(color: AppColors.background);
+                      return Container(color: context.palette.background);
                     },
                     errorBuilder: (_, _, _) => Container(
-                      color: AppColors.background,
+                      color: context.palette.background,
                       child: const Icon(Icons.image_not_supported_outlined),
                     ),
                   ),
@@ -55,7 +56,7 @@ class ProductCard extends StatelessWidget {
               product.title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 18, color: AppColors.darkColor),
+              style: TextStyle(fontSize: 18, color: context.palette.text),
             ),
             const SizedBox(height: 6),
             Row(
@@ -63,9 +64,9 @@ class ProductCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     'EGP $price',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 16,
-                      color: AppColors.darkColor,
+                      color: context.palette.text,
                     ),
                   ),
                 ),
@@ -79,9 +80,9 @@ class ProductCard extends StatelessWidget {
                       color: AppColors.primaryColor,
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.add,
-                      color: AppColors.white,
+                      color: context.palette.onPrimary,
                       size: 18,
                     ),
                   ),

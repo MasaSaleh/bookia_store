@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 import 'app_text_form_field.dart';
 
 class PasswordField extends StatefulWidget {
@@ -36,7 +36,7 @@ class _PasswordFieldState extends State<PasswordField> {
         onPressed: () => setState(() => _hidden = !_hidden),
         icon: Icon(
           _hidden ? Icons.visibility : Icons.visibility_off,
-          color: AppColors.darkGray,
+          color: context.palette.subText,
           size: 22,
         ),
       ),

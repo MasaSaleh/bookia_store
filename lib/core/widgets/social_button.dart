@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 
 class SocialButton extends StatelessWidget {
   const SocialButton({
@@ -17,10 +17,10 @@ class SocialButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.white,
+      color: context.palette.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(8),
-        side: const BorderSide(color: AppColors.border),
+        side: BorderSide(color: context.palette.border),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(8),
@@ -34,7 +34,7 @@ class SocialButton extends StatelessWidget {
               const SizedBox(width: 10),
               Text(
                 text,
-                style: const TextStyle(fontSize: 14, color: AppColors.darkGray),
+                style: TextStyle(fontSize: 14, color: context.palette.subText),
               ),
             ],
           ),

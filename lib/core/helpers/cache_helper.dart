@@ -7,6 +7,7 @@ class CacheHelper {
   static const String _nameKey = 'user_name';
   static const String _emailKey = 'user_email';
   static const String _idKey = 'user_id';
+  static const String _darkKey = 'dark_mode';
 
   static SharedPreferences? _prefs;
 
@@ -20,6 +21,12 @@ class CacheHelper {
   static String? get userId => _prefs?.getString(_idKey);
 
   static bool get isLoggedIn => (token ?? '').isNotEmpty;
+
+  static bool get isDarkMode => _prefs?.getBool(_darkKey) ?? false;
+
+  static Future<void> setDarkMode(bool value) async {
+    await _prefs?.setBool(_darkKey, value);
+  }
 
   static Future<void> saveUser({
     required String token,
