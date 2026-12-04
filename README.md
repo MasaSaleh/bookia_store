@@ -2,6 +2,13 @@
 
 A Flutter e-commerce app built during the **Mastering Flutter** course (from lecture 22), following the Bookia Store design on Figma and connected to the [Route E-commerce API](https://ecommerce.routemisr.com).
 
+## Screenshots
+
+| | Home | Details | Cart | Profile |
+|---|---|---|---|---|
+| **Light** | <img src="screenshots/light_home.png" width="180"> | <img src="screenshots/light_details.png" width="180"> | <img src="screenshots/light_cart.png" width="180"> | <img src="screenshots/light_profile.png" width="180"> |
+| **Dark** | <img src="screenshots/dark_home.png" width="180"> | <img src="screenshots/dark_details.png" width="180"> | <img src="screenshots/dark_cart.png" width="180"> | <img src="screenshots/dark_profile.png" width="180"> |
+
 ## Features
 
 - Splash, Welcome, Login and Register
